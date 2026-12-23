@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company Helpdesk</title><link rel="icon" href="/logo.png">
+<style>
+:root{--navy:#0f1b3d;--navy2:#1b2b5c;--blue:#2563eb;--bg:#f4f6fb;--line:#e5e9f2;--txt:#1a2238;--mut:#6b7590}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+#app{display:flex;min-height:100vh}
+nav{width:240px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:20px 14px;flex-shrink:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.lg{background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:22px;text-align:center;display:block}.lg h2{color:var(--navy);margin:0;font-size:14px;letter-spacing:.04em}
+nav a{display:block;color:#b9c3de;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:3px;font-weight:500;border-left:3px solid transparent}
+nav a:hover{background:#ffffff14;color:#fff}nav a.on{background:#ffffff1f;color:#fff;border-left-color:#5b8cff}
+.me{margin-top:auto;border-top:1px solid #ffffff22;padding-top:14px;font-size:13px}.me b{display:block}.me small{color:#9fb0d8;text-transform:capitalize}.me button{margin-top:10px;width:100%;background:#ffffff1a}
+main{flex:1;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{font-size:19px;margin:0}#v{padding:24px 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 2px #1a22380a,0 4px 12px #1a22380a}
+.kpis{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px;padding:14px 20px;min-width:140px;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 1px 3px #1a22380d}
+.kpi b{display:block;font-size:28px;line-height:1.2;color:var(--txt);text-transform:none;letter-spacing:0}
+table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:#f8f9fd;padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid #eef1f7}tr.row:hover td{background:#f3f7ff;cursor:pointer}
+input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #cdd4e4;border-radius:8px;background:#fff;color:var(--txt);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb22}textarea{width:100%;min-height:80px;resize:vertical}
+button{font:inherit;font-weight:600;padding:9px 16px;border:0;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer}button:hover{filter:brightness(1.08)}
+button.g{background:#eaeef7;color:var(--txt)}button.r{background:#dc2626}label{display:block;margin:12px 0 4px;font-weight:600;font-size:13px}
+.f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#eaeef7;color:#3a4565}
+.badge.Open,.badge.Reopened{background:#dbe7ff;color:#1d4ed8}.badge.Assigned,.badge.Progress{background:#ece3fb;color:#6d28d9}.badge.Waiting{background:#fff1cc;color:#92600a}
+.badge.Resolved,.badge.Closed,.badge.Low{background:#d9f5e1;color:#166534}.badge.Critical{background:#fbc9c9;color:#991b1b}.badge.High{background:#fde2e2;color:#b91c1c}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:10px;background:#eef3fd}.msg.int{background:#fff7e0;border-left:4px solid #e0a800}.msg small{color:var(--mut)}
+.err{color:#dc2626;min-height:20px;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}.bar{display:flex;align-items:center;gap:8px;margin-top:9px}
+.bar span{width:120px;font-size:12px;flex-shrink:0}.bar .tr{flex:1;background:#eef1f7;border-radius:6px}.bar i{display:block;height:14px;background:linear-gradient(90deg,#2563eb,#5b8cff);border-radius:6px;min-width:3px}.bar em{font-style:normal;font-size:12px;width:30px}
+#lg{display:flex;min-height:100vh}#lg .l{flex:1.1;background:linear-gradient(135deg,#0f1b3d,#1f3a8a);color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:center}
+#lg .l .lg{display:inline-block;align-self:flex-start;margin-bottom:10px}#lg .l h1{font-size:34px;line-height:1.2;margin:24px 0 10px}#lg .l p{color:#c3cff0;max-width:430px;font-size:16px}
+#lg ul{padding:0;list-style:none;margin-top:26px;color:#dbe4ff}#lg li{margin:10px 0;padding-left:26px;position:relative}#lg li:before{content:"\2713";position:absolute;left:0;color:#7fb0ff;font-weight:700}
+#lg .r{flex:1;display:flex;align-items:center;justify-content:center;padding:30px;background:#fff}.box{width:100%;max-width:380px}.box h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--mut)}.box .sub{margin-bottom:20px}.box input{width:100%}.box button.go{width:100%;padding:12px;margin-top:16px;font-size:15px}
+.pwwrap{position:relative}.pwwrap span{position:absolute;right:12px;top:10px;cursor:pointer;color:var(--blue);font-size:12px;font-weight:600;user-select:none}
+@media(max-width:800px){#lg{flex-direction:column}#lg .l{padding:30px}#app{flex-direction:column}nav{position:static;height:auto;width:100%}.top{position:static}#v{padding:16px}}
+.foot{padding:14px 28px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+nav a{display:flex;align-items:center;gap:10px}nav svg{flex-shrink:0;opacity:.9}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;flex-shrink:0}.mu{display:flex;gap:10px;align-items:center}
+.kpi.click{cursor:pointer;transition:.15s}.kpi.click:hover{transform:translateY(-2px);box-shadow:0 6px 16px #1a223820}
+.hello h2{margin:0;font-size:22px}.hello{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.dn{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px}.lgd{margin:5px 0;font-size:13px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.lgd b{margin-left:6px}
+.alert{border-left:4px solid #dc2626}.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eef1f7;cursor:pointer}.li:hover{background:#f6f9ff}
+.empty{text-align:center;color:var(--mut);padding:30px!important}
+tr.p-Critical td:first-child{border-left:4px solid #dc2626}tr.p-High td:first-child{border-left:4px solid #f97316}tr.p-Medium td:first-child{border-left:4px solid #facc15}tr.p-Low td:first-child{border-left:4px solid #22c55e}
+.steps{display:flex;margin:14px 0 18px}.st{flex:1;text-align:center;position:relative;color:var(--mut);font-size:12px}
+.st b{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#e5e9f2;align-items:center;justify-content:center;position:relative;z-index:1}
+.st:not(:last-child):after{content:"";position:absolute;top:13px;left:50%;width:100%;height:3px;background:#e5e9f2}.st span{display:block;margin-top:4px}
+.st.done b,.st.cur b{background:var(--blue);color:#fff}.st.done:after{background:var(--blue)!important}.st.cur{color:var(--txt);font-weight:600}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;background:#f8f9fd;border-radius:10px;padding:12px 14px;margin-bottom:12px}.dl small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.msg{display:flex;gap:10px;background:none;padding:0;border-left:0}.msg.int{background:none;border-left:0}.bub{background:#eef3fd;padding:10px 14px;border-radius:12px;max-width:80%}
+.msg.stf{flex-direction:row-reverse}.msg.stf .bub{background:#e3edff}.msg.int .bub{background:#fff7e0;border-left:4px solid #e0a800}
+#toast{position:fixed;right:20px;bottom:20px;z-index:99;display:flex;flex-direction:column;gap:8px}.tt{background:#14213d;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 6px 20px #0004;border-left:4px solid #22c55e}.tt.e{border-left-color:#ef4444}
+</style></head><body><div id="root"></div>
+<script>
+const $=s=>document.querySelector(s);let T=sessionStorage.token,ME,META;
+const BRAND='Verity HELPDESK';
+const logo=h=>`<img src="/logo.png" alt="logo" style="height:${h}px;max-width:100%" onerror="this.outerHTML='<h2>${BRAND}</h2>'">`;
+const FOOT='Support: helpdesk@yourcompany.com';let PRE={};
+const ICO={dash:'<rect x=3 y=3 width=7 height=7 rx=1 /><rect x=14 y=3 width=7 height=7 rx=1 /><rect x=3 y=14 width=7 height=7 rx=1 /><rect x=14 y=14 width=7 height=7 rx=1 />',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',mine:'<circle cx=12 cy=8 r=4 /><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',new:'<path d="M12 5v14M5 12h14"/>',notes:'<path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/>',rep:'<path d="M18 20V10M12 20V4M6 20v-6"/>',admin:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx=9 cy=7 r=4 /><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>'};
+const av=(n,s=32)=>{const c=['#2563eb','#7c3aed','#0891b2','#16a34a','#d97706','#dc2626'],i=[...n].reduce((a,x)=>a+x.charCodeAt(0),0)%6,t=n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();return `<span class=av style="width:${s}px;height:${s}px;background:${c[i]};font-size:${s*.4}px">${t}</span>`};
+const ago=s=>{const d=(Date.now()-new Date(s+'Z'))/6e4;return d<1?'just now':d<60?Math.floor(d)+' min ago':d<1440?Math.floor(d/60)+' hr ago':Math.floor(d/1440)+' d ago'};
+function toast(m,e){let b=$('#toast');if(!b){b=document.createElement('div');b.id='toast';document.body.appendChild(b)}const t=document.createElement('div');t.className='tt'+(e?' e':'');t.textContent=m;b.appendChild(t);setTimeout(()=>t.remove(),3500)}
+const stepper=s=>{const o=['Open','Assigned','In Progress','Resolved','Closed'];let i=o.indexOf(s);if(s=='Reopened')i=0;if(s.startsWith('Waiting'))i=2;return `<div class=steps>${o.map((x,j)=>`<div class="st ${j<i?'done':''} ${j==i?'cur':''}"><b>${j<i?'✓':j+1}</b><span>${x}</span></div>`).join('')}</div>`};
+const COL={Open:'#2563eb',Assigned:'#7c3aed','In Progress':'#a855f7','Waiting for Customer':'#f59e0b','Waiting for Internal Team':'#fbbf24',Resolved:'#16a34a',Closed:'#64748b',Reopened:'#ef4444'};
+const donut=o=>{const e=Object.entries(o),T=e.reduce((a,x)=>a+x[1],0);if(!T)return'<p class=sub>No data yet</p>';let off=0;const C=251.3;
+ return `<div class=dn><svg viewBox="0 0 100 100" width=150 height=150><g transform="rotate(-90 50 50)">${e.map(([k,v])=>{const l=v/T*C,r=`<circle cx=50 cy=50 r=40 fill=none stroke="${COL[k]||'#999'}" stroke-width=16 stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}"/>`;off+=l;return r}).join('')}</g><text x=50 y=55 text-anchor=middle font-size=16 font-weight=700 fill="#1a2238">${T}</text></svg><div>${e.map(([k,v])=>`<div class=lgd><i style="background:${COL[k]||'#999'}"></i>${esc(k)} <b>${v}</b></div>`).join('')}</div></div>`};
+const trend=ts=>{const d=[...Array(30)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-29+i);return x.toISOString().slice(0,10)}),c=d.map(x=>ts.filter(t=>t.created.slice(0,10)==x).length),mx=Math.max(1,...c);
+ return `<svg viewBox="0 0 300 80" width=100% height=120 preserveAspectRatio=none><polyline fill=none stroke="#2563eb" stroke-width=2 vector-effect=non-scaling-stroke points="${c.map((v,i)=>`${10+i*(280/29)},${70-v/mx*60}`).join(' ')}"/></svg><div class=sub style="font-size:12px">${c.reduce((a,b)=>a+b,0)} tickets in the last 30 days · busiest day: ${mx}</div>`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(p,o={}){const h={};if(T)h.Authorization='Bearer '+T;
+ if(o.body&&!(o.body instanceof FormData)){h['Content-Type']='application/json';o.body=JSON.stringify(o.body)}
+ const r=await fetch('/api'+p,{...o,headers:h});if(r.status==401&&p!='/login'){logout();throw Error('Session expired')}
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof d.detail=='string'?d.detail:'Invalid input');return d}
+const act=async f=>{try{await f()}catch(e){toast(e.message,1)}};
+function logout(){sessionStorage.clear();T=null;showLogin()}
+function showLogin(){$('#root').innerHTML=`<div id="lg"><div class=l><div class=lg>${logo(56)}</div><h1>Customer &amp; Internal Support Portal</h1><p>Raise, track and resolve support requests across departments, all in one place.</p><ul><li>Track every ticket from request to resolution<li>Department-wise queues with secure access<li>Notifications and a complete activity history</ul></div>
+<div class=r><div class=box><h2>Welcome back</h2><div class=sub>Sign in to your helpdesk account</div>
+<label>Email address</label><input id=em type=email autocomplete=username placeholder="name@company.com"><label>Password</label><div class=pwwrap><input id=pw type=password autocomplete=current-password placeholder="Enter your password"><span onclick="tp()">Show</span></div>
+<p class=err id=er></p><button class=go onclick="doLogin()">Sign in</button><p class=sub style="margin-top:22px;font-size:12px">Forgot your password? Please contact your helpdesk administrator.</p></div></div></div>`;
+ $('#pw').onkeydown=e=>{if(e.key=='Enter')doLogin()};$('#em').onkeydown=e=>{if(e.key=='Enter')$('#pw').focus()}}
+const tp=()=>{const i=$('#pw');i.type=i.type=='password'?'text':'password';i.nextElementSibling.textContent=i.type=='password'?'Show':'Hide'};
+async function doLogin(){try{const r=await api('/login',{method:'POST',body:{email:$('#em').value,password:$('#pw').value}});
+ T=r.token;sessionStorage.token=T;boot()}catch(e){$('#er').textContent=e.message}}
+async function boot(){if(!T)return showLogin();try{ME=await api('/me');META=await api('/meta')}catch{return showLogin()}
+ const st=ME.role!='customer',items=[['dash','Dashboard'],...(st?[['list','Department Queue'],['mine','My Assigned']]:[['new','Raise a Ticket'],['list','My Tickets']]),['notes','Notifications'],...(['manager','admin'].includes(ME.role)?[['rep','Reports']]:[]),...(ME.role=='admin'?[['admin','Admin']]:[])];
+ $('#root').innerHTML=`<div id="app"><nav><div class=lg>${logo(40)}</div>${items.map(i=>`<a id="n-${i[0]}" onclick="go('${i[0]}')"><svg viewBox="0 0 24 24" width=18 height=18 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round>${ICO[i[0]]||''}</svg>${i[1]}</a>`).join('')}
+ <div class=me><div class=mu>${av(ME.name,36)}<div><b>${esc(ME.name)}</b><small>${esc(ME.role)}${ME.department?' · '+esc(ME.department):''}</small></div></div><button onclick="logout()">Sign out</button></div></nav>
+ <main><div class=top><h1 id=pt></h1><input id=gs placeholder="Search tickets by ID or subject…" style="width:300px;max-width:50vw" onkeydown="if(event.key=='Enter')go('list',this.value)"></div><div id=v></div><div class=foot>© ${new Date().getFullYear()} ${BRAND} · ${FOOT}</div></main></div>`;go('dash')}
+const badge=(v)=>`<span class="badge ${esc(v)}">${esc(v)}</span>`;
+async function go(v,arg){document.querySelectorAll('nav a').forEach(a=>a.classList.remove('on'));$('#n-'+v)?.classList.add('on');$('#pt').textContent=$('#n-'+v)?.textContent||'';
+ try{await({dash,list:()=>list('',arg||''),mine:()=>list('mine'),new:newForm,notes,admin,rep:reports})[v]()}catch(e){$('#v').innerHTML=`<p class=err>${esc(e.message)}</p>`}}
+async function dash(){const[s,ts]=await Promise.all([api('/stats'),api('/tickets')]),st=ME.role!='customer',hr=new Date().getHours(),gr=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+ const open=ts.filter(t=>!['Resolved','Closed'].includes(t.status)),res=ts.filter(t=>['Resolved','Closed'].includes(t.status)).length;
+ const k=(l,n,fn)=>`<div class="kpi click" onclick="${fn}"><b>${n}</b>${l}</div>`,L=(a,b)=>`PRE={status:'${a||''}',sc:'${b||''}'};go('list')`;
+ const row=t=>`<div class=li onclick="open_(${t.id})"><span><b>${esc(t.number)}</b> ${esc(t.subject)}</span><span>${badge(t.status)} <small class=sub>${ago(t.updated)}</small></span></div>`;
+ const urgent=open.filter(t=>['Critical','High'].includes(t.priority)).slice(0,5);
+ $('#v').innerHTML=`<div class=hello><div><h2>${gr}, ${esc(ME.name.split(' ')[0])}</h2><span class=sub>${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${open.length} open ticket${open.length==1?'':'s'}</span></div>${st?'':'<button onclick="go(\'new\')">+ Raise a Ticket</button>'}</div>
+ <div class=kpis>${k('Total tickets',s.total,L())}${k('Open',open.length,L())}${st?k('Unassigned',s.unassigned,L('','unassigned'))+k('Assigned to me',s.mine,"go('mine')"):k('Waiting for me',s.by_status['Waiting for Customer']||0,L('Waiting for Customer'))}${k('Resolved / Closed',res,L('Resolved'))}</div>
+ <div class=grid><div class=card><b>Tickets by status</b>${donut(s.by_status)}</div><div class=card><b>Created in the last 30 days</b>${trend(ts)}</div>
+ ${urgent.length?`<div class="card alert"><b>Needs attention (Critical / High)</b>${urgent.map(row).join('')}</div>`:''}
+ <div class=card><b>Recent activity</b>${ts.slice(0,6).map(row).join('')||'<p class=sub>No tickets yet.</p>'}</div></div>`}
+async function list(scope='',q=''){const f=`<div class=f><input id=q placeholder="Ticket ID / subject" value="${esc(q)}"><select id=fs><option value="">All status</option>${META.statuses.map(s=>`<option>${s}</option>`)}</select>
+ <select id=fp><option value="">All priority</option>${META.priorities.map(s=>`<option>${s}</option>`)}</select>
+ ${ME.role!='customer'&&!scope?`<select id=sc><option value="">All</option><option value=unassigned>Unassigned</option></select>`:''}<button onclick="runList('${scope}')">Search</button></div><div id=tb></div>`;
+ $('#v').innerHTML=`<div class=card>${f}</div>`.replace('<div id=tb></div>','')+'<div class=card id=tb></div>';if(PRE.status)$('#fs').value=PRE.status;if(PRE.sc&&$('#sc'))$('#sc').value=PRE.sc;PRE={};await runList(scope)}
+async function runList(scope){const p=new URLSearchParams({q:$('#q').value,status:$('#fs').value,priority:$('#fp').value,scope:$('#sc')?.value||scope});
+ const r=await api('/tickets?'+p);$('#tb').innerHTML=`<table><tr><th>ID<th>Subject<th>Dept<th>Priority<th>Status<th>Assigned<th>Updated</tr>${r.map(t=>`<tr class="row p-${t.priority}" onclick="open_(${t.id})"><td>${esc(t.number)}<td>${esc(t.subject)}<td>${esc(t.department)}<td>${badge(t.priority)}<td>${badge(t.status)}<td>${esc(t.assignee||'—')}<td>${ago(t.updated)}</tr>`).join('')||`<tr><td colspan=7 class=empty>No tickets found.${ME.role=='customer'?' Click <b>Raise a Ticket</b> to get started.':''}</tr>`}</table>`}
+function newForm(){const d=META.departments;$('#v').innerHTML=`<div class=card style="max-width:620px"><h3>Raise a new ticket</h3>
+<label>Department</label><select id=nd onchange="fillCats()">${d.map(x=>`<option value=${x.id}>${esc(x.name)}</option>`)}</select>
+<label>Category</label><select id=nc></select><label>Subject</label><input id=ns style="width:100%">
+<label>Description</label><textarea id=nx></textarea><label>Priority</label><select id=np>${META.priorities.map(p=>`<option ${p=='Medium'?'selected':''}>${p}</option>`)}</select>
+<label>Attachment (jpg/png/pdf/xlsx/docx, max 5MB)</label><input type=file id=nf><br><br><button onclick="submitT()">Submit ticket</button></div>`;fillCats()}
+function fillCats(){$('#nc').innerHTML=META.categories.filter(c=>c.department_id==$('#nd').value).map(c=>`<option value=${c.id}>${esc(c.name)}</option>`).join('')}
+const submitT=()=>act(async()=>{const t=await api('/tickets',{method:'POST',body:{department_id:+$('#nd').value,category_id:+$('#nc').value||null,subject:$('#ns').value,description:$('#nx').value,priority:$('#np').value}});
+ const f=$('#nf').files[0];if(f){const fd=new FormData();fd.append('file',f);await api(`/tickets/${t.id}/attachments`,{method:'POST',body:fd})}toast('Ticket created');open_(t.id)});
+async function open_(id){const r=await api('/tickets/'+id),t=r.ticket,st=ME.role!='customer';$('#pt').textContent='Ticket Details';
+ const depStaff=(META.staff||[]).filter(s=>s.department_id==t.department_id);
+ $('#v').innerHTML=`<div class=card><h3>${esc(t.number)} · ${esc(t.subject)} ${badge(t.priority)} ${badge(t.status)}</h3>
+ ${stepper(t.status)}<div class=dl>${[['Customer',t.customer],['Department',t.department],['Category',t.category||'—'],['Assigned to',t.assignee||'Unassigned'],['Created',t.created]].map(x=>`<div><small>${x[0]}</small>${esc(x[1])}</div>`).join('')}</div>
+ <p>${esc(t.description).replace(/\n/g,'<br>')}</p>${t.resolution?`<p><b>Resolution:</b> ${esc(t.resolution)}</p>`:''}
+ <p>${r.attachments.map(a=>`<a href="#" onclick="dl(${a.id},'${esc(a.filename)}');return false">📎 ${esc(a.filename)}</a>`).join(' · ')}</p></div>
+ ${st?`<div class=card><b>Work on ticket</b><div class=f style="margin-top:8px">
+ ${!t.assignee_id?`<button onclick="assignTo(${t.id})">Assign to me</button>`:''}
+ ${depStaff.length?`<select id=as>${depStaff.map(s=>`<option value=${s.id}>${esc(s.name)}</option>`)}</select><button class=g onclick="assignTo(${t.id},+$('#as').value)">Assign</button>`:''}
+ <select id=ss>${META.statuses.map(s=>`<option ${s==t.status?'selected':''}>${s}</option>`)}</select>
+ <select id=sp>${META.priorities.map(s=>`<option ${s==t.priority?'selected':''}>${s}</option>`)}</select>
+ <button onclick="setSt(${t.id})">Save update</button></div>
+ <textarea id=rs placeholder="Resolution summary (required to mark Resolved)"></textarea>
+ <div class=f style="margin-top:8px"><select id=td>${META.departments.filter(d=>d.id!=t.department_id).map(d=>`<option value=${d.id}>${esc(d.name)}</option>`)}</select>
+ <input id=tr placeholder="Transfer reason" style="flex:1"><button class=r onclick="xfer(${t.id})">Transfer</button></div></div>`:''}
+ ${ME.role=='customer'&&['Resolved','Closed'].includes(t.status)?`<div class=card>${t.status=='Resolved'?`<button onclick="cust(${t.id},'close')">Confirm and close</button> `:''}<button class=r onclick="cust(${t.id},'reopen')">Reopen ticket</button></div>`:''}
+ <div class=card><b>Conversation</b><div style="margin-top:8px">${r.messages.map(m=>`<div class="msg ${m.internal?'int':''} ${m.role=='customer'?'':'stf'}">${av(m.sender,32)}<div class=bub><small>${esc(m.at)} · ${esc(m.sender)}${m.internal?' · INTERNAL NOTE':''}</small><br>${esc(m.body).replace(/\n/g,'<br>')}</div></div>`).join('')||'No messages yet'}</div>
+ <textarea id=mb placeholder="Type your message…"></textarea><div class=f style="margin-top:6px">${st?'<label style="margin:0"><input type=checkbox id=mi> Internal note (employees only)</label>':''}
+ <input type=file id=mf><button onclick="send(${t.id})">Send</button></div></div>
+ ${st?`<div class=card><b>History</b><table>${r.history.map(h=>`<tr><td>${esc(h.at)}<td>${esc(h.actor)}<td>${esc(h.event)}<td>${esc(h.old||'')} → ${esc(h.new||'')}<td>${esc(h.reason||'')}</tr>`).join('')}</table></div>`:''}`}
+const send=id=>act(async()=>{await api(`/tickets/${id}/messages`,{method:'POST',body:{body:$('#mb').value,internal:!!$('#mi')?.checked}});
+ const f=$('#mf').files[0];if(f){const fd=new FormData();fd.append('file',f);await api(`/tickets/${id}/attachments`,{method:'POST',body:fd})}open_(id)});
+const assignTo=(id,uid)=>act(async()=>{await api(`/tickets/${id}/assign`,{method:'POST',body:{user_id:uid||null}});open_(id)});
+const setSt=id=>act(async()=>{await api(`/tickets/${id}/status`,{method:'POST',body:{status:$('#ss').value,priority:$('#sp').value,resolution:$('#rs').value}});open_(id)});
+const xfer=id=>act(async()=>{await api(`/tickets/${id}/transfer`,{method:'POST',body:{department_id:+$('#td').value,reason:$('#tr').value}});toast('Transferred');go('list')});
+const cust=(id,a)=>act(async()=>{let reason='';if(a=='reopen'){reason=prompt('Why are you reopening this ticket? (min 5 characters)');if(reason===null)return}
+ await api(`/tickets/${id}/customer-action`,{method:'POST',body:{action:a,reason}});open_(id)});
+async function dl(id,name){const r=await fetch('/api/attachments/'+id,{headers:{Authorization:'Bearer '+T}});if(!r.ok)return toast('Access denied');
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=name;a.click()}
+async function notes(){const r=await api('/notifications');$('#v').innerHTML=`<div class=card><table>${r.map(n=>`<tr class=row onclick="open_(${n.ticket_id})"><td>${n.read?'':'●'}<td>${esc(n.text)}<td>${esc(n.at)}</tr>`).join('')||'<tr><td>No notifications</tr>'}</table></div>`}
+async function admin(){META=await api('/meta');const u=await api('/admin/users'),D=META.departments;
+ $('#v').innerHTML=`<div class=card><h3>Create user</h3><div class=f><input id=un placeholder=Name><input id=ue placeholder=Email><input id=up placeholder="Password (8+)">
+ <select id=ur><option>employee<option>manager<option>customer<option>admin</select><select id=ud>${D.map(d=>`<option value=${d.id}>${esc(d.code)}</option>`)}</select><button onclick="mkUser()">Create</button></div></div>
+ <div class=card><h3>Departments &amp; categories</h3><div class=f><input id=dc placeholder="Code (e.g. HR)"><input id=dn placeholder="Department name"><button onclick="mkDep()">Add department</button></div>
+ <div class=f><select id=cd>${D.map(d=>`<option value=${d.id}>${esc(d.code)}</option>`)}</select><input id=cn placeholder="New category"><button onclick="mkCat()">Add category</button></div></div>
+ <div class=card><h3>Users</h3><table><tr><th>Name<th>Email<th>Role<th>Dept<th>Status<th></tr>${u.map(x=>`<tr><td>${esc(x.name)}<td>${esc(x.email)}<td>${x.role}<td>${esc(x.department||'')}<td>${x.active?'Active':'Disabled'}<td><button class=g onclick="resetPw(${x.id})">Reset password</button> <button class=g onclick="tog(${x.id})">${x.active?'Deactivate':'Activate'}</button></tr>`).join('')}</table></div>`}
+const mkUser=()=>act(async()=>{await api('/admin/users',{method:'POST',body:{name:$('#un').value,email:$('#ue').value,password:$('#up').value,role:$('#ur').value,department_id:+$('#ud').value}});admin()});
+const tog=id=>act(async()=>{await api(`/admin/users/${id}/toggle`,{method:'POST'});admin()});
+const mkDep=()=>act(async()=>{await api('/admin/departments',{method:'POST',body:{code:$('#dc').value,name:$('#dn').value}});admin()});
+const mkCat=()=>act(async()=>{await api('/admin/categories',{method:'POST',body:{department_id:+$('#cd').value,name:$('#cn').value}});admin()});
+const resetPw=id=>act(async()=>{const p=prompt('New password for this user (min 8 characters)');if(!p)return;await api(`/admin/users/${id}/password`,{method:'POST',body:{password:p}});toast('Password reset')});
+function reports(){$('#v').innerHTML=`<div class=card><div class=f><label style="margin:0">From</label><input type=date id=rf><label style="margin:0">To</label><input type=date id=rt><button onclick="runRep()">Apply</button><button class=g onclick="expCsv()">Export to Excel (CSV)</button></div></div><div id=rp></div>`;runRep()}
+const rq=()=>new URLSearchParams({from:$('#rf').value,to:$('#rt').value});
+async function runRep(){const r=await api('/reports?'+rq());const k=(l,n)=>`<div class=kpi><b>${n??'—'}</b>${l}</div>`;
+ const bars=(t,o)=>{const e=Object.entries(o);if(!e.length)return'';const mx=Math.max(...e.map(x=>x[1]));return `<div class=card><b>${t}</b>${e.map(([a,b])=>`<div class=bar><span>${esc(a)}</span><div class=tr><i style="width:${b/mx*100}%"></i></div><em>${b}</em></div>`).join('')}</div>`};
+ $('#rp').innerHTML=`<div class=kpis>${k('Tickets',r.total)}${k('Unassigned open',r.unassigned)}${k('Avg first response (hrs)',r.avg_first_response_hours)}${k('Avg resolution (hrs)',r.avg_resolution_hours)}</div><div class=grid>${bars('By status',r.by_status)}${bars('By priority',r.by_priority)}${bars('By category',r.by_category)}${bars('By department',r.by_department)}${bars('By employee',r.by_employee)}${bars('By month',r.by_month)}</div>`}
+async function expCsv(){const r=await fetch('/api/reports/export?'+rq(),{headers:{Authorization:'Bearer '+T}});if(!r.ok)return toast('Export failed');const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='tickets.csv';a.click()}
+boot();
+</script></body></html>

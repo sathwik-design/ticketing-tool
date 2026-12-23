@@ -1,0 +1,7 @@
+# Core packages only - no compiler needed, works on Python 3.10 - 3.13
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0.36
+pyjwt>=2.9
+python-multipart>=0.0.12
+python-dotenv>=1.0
